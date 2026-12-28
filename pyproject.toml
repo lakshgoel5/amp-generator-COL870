@@ -1,0 +1,27 @@
+[project]
+name = "amp-generator"
+version = "0.1.0"
+description = "Conditional transformer for designing antimicrobial peptides"
+readme = "README.md"
+authors = [
+    { name = "Laksh Goel", email = "lakshgoel541@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.2",
+    "torch>=2.4.0",
+]
+
+[project.scripts]
+train = "amp_generator.train:main"
+generate = "amp_generator.generate:main"
+
+[tool.uv]
+managed = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/amp_generator"]
